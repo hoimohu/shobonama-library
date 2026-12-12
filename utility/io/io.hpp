@@ -1,6 +1,3 @@
-#include <bits/stdc++.h>
-using namespace std;
-
 // input
 template<typename T, typename S>
 istream &operator>>(istream &is, pair<T, S> &p)
