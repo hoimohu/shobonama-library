@@ -192,6 +192,19 @@ Point getCrossPoint(Segment s1, Segment s2)
 	return s1.p1 + (s1.p2 - s1.p1) * t;
 }
 
+Line getPerpendicularBisector(Segment s)
+{
+	Point m = {(s.p2.x + s.p1.x) / 2, (s.p2.y + s.p1.y) / 2};
+	Vector n = {(s.p2.y - s.p1.y), -(s.p2.x - s.p1.x)};
+	Line pb = {m, m + n};
+	return pb;
+}
+bool isSameLine(Line l1, Line l2)
+{
+	Vector v1 = l1.p2 - l1.p1, v2 = l2.p1 - l1.p1, v3 = l2.p2 - l1.p1;
+	return is_parallel(v1, v2) && is_parallel(v1, v3);
+}
+
 
 istream &operator>>(istream &is, Point &p)
 {
