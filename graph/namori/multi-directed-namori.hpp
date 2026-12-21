@@ -1,4 +1,4 @@
-struct DirectedNamoriForest {
+struct MultiDirectedNamori {
   using ll = long long;
   using P = pair<ll, ll>;
   
@@ -20,7 +20,7 @@ struct DirectedNamoriForest {
   // group of nodes that have same loop_idx in each d-namori
   vector<vector<vector<ll>>> same_idx_nodes;
 
-  DirectedNamoriForest(ll _n) : n(_n) {
+  MultiDirectedNamori(ll _n) : n(_n) {
     graph.assign(n, -1);
     r_graph.assign(n, {});
     loop_idx.assign(n, {-1, -1});
